@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice-to-Insight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<main class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="logo">
+        <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a1 1 0 1 1 2 0 7 7 0 0 1-6 6.93V21a1 1 0 1 1-2 0v-2.07A7 7 0 0 1 5 12a1 1 0 1 1 2 0 5 5 0 0 0 10 0Z"/></svg>
+      </span>
+      <div>
+        <h1 dir="ltr">Voice-to-Insight</h1>
+        <p class="sub">حوّل صوتك إلى مهام، أو منشورات، أو ملخّص… بالعربي أو English أو الاثنين.</p>
+      </div>
+    </div>
+    <span id="notionBadge" class="pill">Notion…</span>
+  </header>
+
+  <!-- Hero: mic -->
+  <section class="card hero">
+    <button id="micBtn" class="mic" aria-label="تسجيل">
+      <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+      <span class="mic-core">
+        <svg class="i-mic" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a1 1 0 1 1 2 0 7 7 0 0 1-6 6.93V21a1 1 0 1 1-2 0v-2.07A7 7 0 0 1 5 12a1 1 0 1 1 2 0 5 5 0 0 0 10 0Z"/></svg>
+        <svg class="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/></svg>
+      </span>
+    </button>
+    <p id="micLabel" class="mic-label">اضغط وابدأ الكلام</p>
+    <div class="rec-meta">
+      <span id="timer" class="timer" dir="ltr">00:00</span>
+      <canvas id="wave" width="560" height="56"></canvas>
+    </div>
+
+    <div class="or"><span>أو اكتب الملاحظة</span></div>
+    <div class="typebox">
+      <textarea id="textIn" dir="auto" rows="2" placeholder="مثلاً: حدد لي اجتماع مع مديري بكرة الساعة ١٠ الصبح"></textarea>
+      <div class="actions">
+        <button id="sendText" class="btn primary">حلّل النص</button>
+        <button id="resetBtn" class="btn ghost">مسح</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pipeline -->
+  <section class="card">
+    <h2>مراحل المعالجة</h2>
+    <ol id="steps" class="steps">
+      <li data-step="capture"><span class="node"><b>١</b></span><div><strong>الالتقاط</strong><p class="detail">بانتظار صوت أو نص</p></div></li>
+      <li data-step="transcribe"><span class="node"><b>٢</b></span><div><strong>تحويل الصوت لنص</strong><p class="detail">—</p></div></li>
+      <li data-step="classify"><span class="node"><b>٣</b></span><div><strong>التصنيف <small dir="ltr">strict JSON</small></strong><p class="detail">—</p></div></li>
+      <li data-step="act"><span class="node"><b>٤</b></span><div><strong>التنفيذ</strong><p class="detail">—</p></div></li>
+    </ol>
+  </section>
+
+  <div class="grid">
+    <section id="transcriptCard" class="card hidden">
+      <h2>النص</h2>
+      <p id="transcript" dir="auto" class="transcript"></p>
+    </section>
+
+    <section id="jsonCard" class="card hidden">
+      <h2>التصنيف</h2>
+      <div id="badges" class="badges"></div>
+      <details>
+        <summary>عرض الـ JSON</summary>
+        <pre id="jsonOut" dir="ltr"></pre>
+      </details>
+    </section>
+  </div>
+
+  <section id="resultCard" class="card result hidden">
+    <h2 id="resultTitle">النتيجة</h2>
+    <div id="result"></div>
+  </section>
+
+  <section class="card">
+    <h2>المهام المحفوظة <small>(بالذاكرة + Notion)</small></h2>
+    <ul id="taskList" class="tasks"><li class="empty">لا توجد مهام بعد.</li></ul>
+  </section>
+
+  <footer class="foot" dir="ltr">FastAPI · <span id="modelInfo">…</span></footer>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
